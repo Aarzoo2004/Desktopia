@@ -20,6 +20,17 @@ DiskScan separates **scanning**, **storage/AI**, and **exploration** into three 
 > *Desktopia 3D globe view showing `OS (C:)` and `New Volume (D:)` continents, the `INDEX` status board, and the Desktopia description card.*
 <img width="1917" height="871" alt="frontend " src="https://github.com/user-attachments/assets/2c07062a-ee6a-4352-93a3-c7040748ec1c" />
 
+### Tech Stack
+
+| Layer | Technologies Used |
+|---|---|
+| **PC Scanner** | C# on **.NET 8** (`DiskScan.Core`, `DiskScan.Cli`), Windows NTFS MFT & folder walk, **PdfPig** (`0.1.16`) for PDF text extraction |
+| **Automation & Scripts** | **Windows PowerShell** (`guide/scripts/*.ps1`), optional local **Node.js** HTTP helper (`helper/explorer-helper.mjs`) |
+| **Database & Auth** | **Supabase** — **PostgreSQL** (`pg_trgm` fuzzy search, `tsvector` full-text search, Row Level Security, `rpc/api_*` PostgREST functions) & **Supabase Auth** |
+| **Backend AI & Workflows** | Self-hosted **n8n** (localhost `127.0.0.1:5678`), LangChain Agent & LLM Chain nodes, **Groq** (`openai/gpt-oss-20b`) |
+| **Frontend** | **React 19**, **TypeScript**, **Vite 8**, **Tailwind CSS 4**, **`react-globe.gl`**, **Three.js**, **`motion`**, **`polygon-clipping`**, **`@supabase/supabase-js`**, `@fontsource/*` |
+| **Testing** | **Vitest** (frontend), **xUnit** (`tests/DiskScan.Tests`), **Node test runner** (`node --test`), PowerShell + PostgreSQL schema/script tests |
+
 ---
 
 ## 2. Directory Structure

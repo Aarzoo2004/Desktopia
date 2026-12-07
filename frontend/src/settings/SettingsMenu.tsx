@@ -3,7 +3,7 @@ import type { TreeIndex } from '../data/types'
 import { glassBoard } from './GlassDialog'
 import { IndexDialog } from './IndexDialog'
 import { SummarizerDialog } from './SummarizerDialog'
-import { DEMO, setDemoFlag } from '../data/dataSource'
+import { DEMO, DEMO_ONLY, setDemoFlag } from '../data/dataSource'
 
 type Dialog = null | 'index' | 'summarizer'
 
@@ -53,15 +53,15 @@ export function SettingsMenu({ index: _index }: { index?: TreeIndex }) {
             <div className="flex flex-col gap-2 px-4 pb-4 pt-3">
               <Row title="Indexing" hint="Download the script and run it on your PC" onClick={() => choose('index')} />
               <Row title="Summarizer" hint="Download the guide and pre-written scripts" onClick={() => choose('summarizer')} />
-              <button type="button" role="switch" aria-checked={DEMO} onClick={() => setDemoFlag(!DEMO)}
-                className="flex w-full items-center gap-3 px-3 py-2.5 text-left text-base text-white hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white/80" style={{ background: 'rgba(255,255,255,0.09)' }}>
-                <span className="min-w-0 flex-1"><span className="block">Demo mode</span><span className="block text-xs text-white/60">{DEMO ? 'Showing a fictional PC. Switch off to return to your own data' : 'Browse a fictional PC instead of your own data'}</span></span>
+              <button type="button" role="switch" aria-checked={DEMO} disabled={DEMO_ONLY} onClick={() => setDemoFlag(!DEMO)}
+                className="flex w-full items-center gap-3 px-3 py-2.5 text-left text-base text-white hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white/80 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-transparent" style={{ background: 'rgba(255,255,255,0.09)' }}>
+                <span className="min-w-0 flex-1"><span className="block">Demo mode</span><span className="block text-xs text-white/60">{DEMO_ONLY ? 'Showing a fictional PC (locked in hosted demo)' : DEMO ? 'Showing a fictional PC. Switch off to return to your own data' : 'Browse a fictional PC instead of your own data'}</span></span>
                 <span aria-hidden className="relative h-5 w-9 shrink-0 rounded-full transition-colors" style={{ background: DEMO ? '#7cc07a' : 'rgba(255,255,255,0.25)' }}>
                   <span className="absolute top-0.5 h-4 w-4 rounded-full bg-white transition-all" style={{ left: DEMO ? 18 : 2 }} />
                 </span>
                 <span className="sr-only">{DEMO ? 'On' : 'Off'}</span>
               </button>
-              {DEMO && <div className="text-[11px] text-white/55">Switching demo mode on or off reloads the app.</div>}
+              {DEMO && !DEMO_ONLY && <div className="text-[11px] text-white/55">Switching demo mode on or off reloads the app.</div>}
             </div>
           </div>
         )}
