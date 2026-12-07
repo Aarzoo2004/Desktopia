@@ -1,0 +1,97 @@
+{
+    "schemaVersion":  "1.0",
+    "machineName":  "EXAMPLE-PC",
+    "scanStartedUtc":  "2026-12-01T11:16:16.6219505Z",
+    "scanEndedUtc":  "2026-12-01T11:17:47.4149002Z",
+    "status":  "partial",
+    "notes":  [
+                  "Sizes are logical file sizes (what the file reports), not allocated disk space. They can differ for compressed, sparse and cloud-placeholder files.",
+                  "Reparse points (junctions, symlinks) are listed but never followed, and their size is not counted.",
+                  "method \u0027mft\u0027 reads NTFS records through documented Windows calls (needs Administrator), counts hard-linked data once, and sizes only each file\u0027s main data stream (alternate data streams are not counted).",
+                  "method \u0027directory_walk\u0027 is slower, may be limited by permissions, and does not de-duplicate hard links. A status of \u0027partial\u0027 means something could not be read; see the warnings."
+              ],
+    "volumes":  [
+                    {
+                        "drive":  "C:",
+                        "scanRoot":  "C:\\",
+                        "label":  "Windows",
+                        "fileSystem":  "NTFS",
+                        "capacityBytes":  294599856128,
+                        "freeBytes":  12853485568,
+                        "method":  "mft",
+                        "status":  "partial",
+                        "fileCount":  1193016,
+                        "directoryCount":  381931,
+                        "reparsePointCount":  9362,
+                        "totalLogicalBytes":  273631411082,
+                        "hardLinkDuplicatesSkipped":  0,
+                        "topFiles":  [
+                                         {
+                                             "path":  "C:\\Users\\user\\AppData\\Local\\Docker\\wsl\\disk\\docker_data.vhdx",
+                                             "bytes":  50660900864,
+                                             "lastWriteUtc":  "2026-11-19T13:46:36.3522361Z"
+                                         },
+                                         {
+                                             "path":  "C:\\Users\\user\\AppData\\Local\\Claude-Data\\app-id\\vm_bundles\\claudevm.bundle\\sessiondata.vhdx",
+                                             "bytes":  8929673216,
+                                             "lastWriteUtc":  "2026-09-23T04:27:55.584726Z"
+                                         },
+                                         {
+                                             "path":  "C:\\pagefile.sys",
+                                             "bytes":  8144338944,
+                                             "lastWriteUtc":  "2026-12-01T07:43:01.7599522Z"
+                                         },
+                                         {
+                                             "path":  "C:\\Users\\user\\AppData\\Local\\Claude-Data\\app-id\\vm_bundles\\claudevm.bundle\\rootfs.vhdx",
+                                             "bytes":  7776239616,
+                                             "lastWriteUtc":  "2026-11-18T08:57:57.5241032Z"
+                                         },
+                                         {
+                                             "path":  "C:\\Recovery\\Customizations\\usmt.ppkg",
+                                             "bytes":  4133539020,
+                                             "lastWriteUtc":  "2023-09-19T05:15:04.0646916Z"
+                                         }
+                                     ],
+                        "topFolders":  [
+                                           {
+                                               "path":  "C:\\Users",
+                                               "bytes":  169382968544,
+                                               "fileCount":  834838
+                                           },
+                                           {
+                                               "path":  "C:\\Users\\user",
+                                               "bytes":  168211246530,
+                                               "fileCount":  832618
+                                           },
+                                           {
+                                               "path":  "C:\\Users\\user\\AppData",
+                                               "bytes":  128105069637,
+                                               "fileCount":  620677
+                                           },
+                                           {
+                                               "path":  "C:\\Users\\user\\AppData\\Local",
+                                               "bytes":  113628529887,
+                                               "fileCount":  548017
+                                           },
+                                           {
+                                               "path":  "C:\\Users\\user\\AppData\\Local\\Docker",
+                                               "bytes":  50804479747,
+                                               "fileCount":  64
+                                           }
+                                       ],
+                        "warningCount":  1,
+                        "warnings":  [
+                                         {
+                                             "path":  "C:\\",
+                                             "message":  "Skipped \u002700050000000313AB702E07A4\u0027 (record 0x50000000313AB): Parent directory 0x100000000001D was not found (orphaned record); skipped."
+                                         }
+                                     ],
+                        "errors":  [
+
+                                   ]
+                    }
+                ],
+    "skippedDrives":  [
+
+                      ]
+}

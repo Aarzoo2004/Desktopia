@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+html, body, #root { height: 100%; margin: 0; }
+body { font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+
+/* Small polish: every button answers a press, and keyboard focus is always visible (house tiles keep their own look). */
+button:not(:disabled):active { filter: brightness(0.94); }
+button:focus-visible:not(.outline-none) { outline: 3px solid #f2b84b; outline-offset: 2px; }
+
+/* the globe tooltip is hidden while the camera flies and until the pointer moves again */
+[data-flying="1"] .float-tooltip-kap { display: none !important; }
+
+/* Split-flap board tiles (IndexBoard): one character per tile, a faint seam across the middle and a hairline gap.
+   Tiles are translucent and only a little darker than the glass, so the globe still shows through. */
+.flap {
+  position: relative; display: inline-block; flex: none;
+  width: var(--tile); height: calc(var(--tile) * 1.9); line-height: calc(var(--tile) * 1.9);
+  text-align: center; overflow: hidden; color: #efeae0;
+  font-family: "Share Tech Mono", "Consolas", ui-monospace, monospace; font-size: min(calc(var(--tile) * 1.75), 22px);
+  background: linear-gradient(rgba(0, 0, 0, 0.2) 0 50%, rgba(0, 0, 0, 0.3) 50% 100%);
+  box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.4), inset 1px 0 0 rgba(255, 255, 255, 0.03);
+}
+.flap::before { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 1px; background: rgba(255, 255, 255, 0.08); }
+.flap::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0, 0, 0, 0.6); }
+.flap-dim { color: rgba(239, 234, 224, 0.5); }
+.flap-row { display: flex; white-space: nowrap; }

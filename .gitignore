@@ -1,0 +1,45 @@
+# build output
+bin/
+obj/
+artifacts/
+TestResults/
+.vs/
+*.user
+*.suo
+
+# dependencies, bundles & local env
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+!.env.fixtures
+
+# archives and dev-only / local folders (not pushed to GitHub)
+*.zip
+dev/
+images/
+prerequisites-backup/
+Summarizer-Test/
+
+# generated reports (may contain real file paths)
+reports/
+*.ndjson
+catalog*.json
+
+# n8n runtime data
+n8n-local/
+.n8n/
+n8n-data/
+database.sqlite*
+
+# local, machine-specific config and SECRETS (the example is tracked)
+guide/scripts/diskscan.config.json
+guide/scripts/supabase.config.json
+guide/scripts/supabase.key
+guide/scripts/webhook.secret
+guide/scripts/content.config.json
+*.key
+*.pem
+*.crt

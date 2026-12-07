@@ -1,0 +1,8 @@
+{
+  "_comment": "Copy to diskscan.config.json and review. Only drives OR path; REPLACE the outputDirectory placeholder with your report folder (a local path that is NOT inside Program Files).",
+  "scannerPath": "DiskScan.Cli.exe",
+  "drives": ["C:", "D:", "E:"],
+  "top": 100,
+  "method": "auto",
+  "outputDirectory": "REPLACE_WITH_REPORT_FOLDER"
+}
