@@ -17,7 +17,8 @@ DiskScan separates **scanning**, **storage/AI**, and **exploration** into three 
 2. **Store & process safely:** **Supabase (PostgreSQL)** stores the file index and extracted document snippets behind read-only views and allow-listed functions. Local **n8n** workflows power the AI chatbot and document summarizer.
 3. **Explore visually:** The React web app turns your drives into **Desktopia** (drives as continents on a 3D globe, folders as isometric villages of houses) and provides **Mario** in the **Storage Assistant** panel to answer natural-language questions without ever modifying or deleting your files.
 
-> 🖼️ **Screenshot placeholder (`images/frontend .png`):** *Desktopia 3D globe view showing `OS (C:)` and `New Volume (D:)` continents, the `INDEX` status board, and the Desktopia description card.*
+> *Desktopia 3D globe view showing `OS (C:)` and `New Volume (D:)` continents, the `INDEX` status board, and the Desktopia description card.*
+<img width="1917" height="871" alt="frontend " src="https://github.com/user-attachments/assets/2c07062a-ee6a-4352-93a3-c7040748ec1c" />
 
 ---
 
@@ -217,7 +218,9 @@ All runtime automation runs on a self-hosted local **n8n** instance (`http://loc
 
 **What it does:** Powers the **Storage Assistant (Mario)** chat panel. It receives questions from the frontend via webhook, verifies the signed-in user against Supabase, enforces rate limits, lets an AI agent query up to 6 read-only Supabase database tools, and replies in Markdown.
 
-> 🖼️ **Screenshot placeholder (`images/explorer_chatbot.png`):** *Overview of the `Explorer chatbot` workflow in n8n.*
+> *Overview of the `Explorer chatbot` workflow in n8n.*
+<img width="1642" height="831" alt="explorer_chatbot" src="https://github.com/user-attachments/assets/a24c498c-bc3d-4a43-9c13-893595e58e7f" />
+
 
 #### Nodes in `Explorer chatbot`
 | Node | Type | Role |
@@ -249,7 +252,9 @@ All runtime automation runs on a self-hosted local **n8n** instance (`http://loc
 
 **What it does:** Summarizes extracted documents stored as `pending` in `content_docs`. It processes documents one by one using Groq, writes a short 2–3 sentence summary and tags back to Supabase, tracks job progress in `summarize_jobs`, and pauses between requests to respect free-tier rate limits.
 
-> 🖼️ **Screenshot placeholder (`images/content_summarizer.png`):** *Overview of the `Content Summarizer` workflow in n8n.*
+> *Overview of the `Content Summarizer` workflow in n8n.*
+<img width="1646" height="822" alt="content_summarizer" src="https://github.com/user-attachments/assets/5206a8ce-3cb8-4bca-b151-35913c7ffce0" />
+
 
 #### Nodes in `Content Summarizer`
 | Node | Type | Role |
@@ -419,11 +424,14 @@ All guides, Supabase SQL scripts, and Windows PowerShell scripts are grouped ins
 | **Install-DiskScanTask.ps1** | *(Optional, Admin)* Installs the scanner to Program Files and registers the `DiskScan-Run` Windows Scheduled Task. |
 | **Uninstall-DiskScanTask.ps1** | *(Optional, Admin)* Removes the `DiskScan-Run` scheduled task (and optionally the installed files). |
 
-> 🖼️ **Screenshot placeholder (`images/command_Exec.png`):** *Running `Publish-DiskScan.ps1` and `Set-SupabaseConfig.ps1` in PowerShell.*
+> *Running `Publish-DiskScan.ps1` and `Set-SupabaseConfig.ps1` in PowerShell.*
+<img width="1336" height="362" alt="command_Exec" src="https://github.com/user-attachments/assets/1722cbfe-396d-4f2d-abf6-30d286c06fd0" />
 
-> 🖼️ **Screenshot placeholder (`images/command_exec2.png`):** *Running `Index-Explorer.ps1 -Drives C:,D:` in Administrator PowerShell (fast MFT scan).*
+> *Running `Index-Explorer.ps1 -Drives C:,D:` in Administrator PowerShell (fast MFT scan).*
+<img width="852" height="1007" alt="command_exec2" src="https://github.com/user-attachments/assets/27c9f88c-cfd9-4c37-9750-8d1e29768de6" />
 
-> 🖼️ **Screenshot placeholder (`images/command_exec3.png`):** *Scan summary and batch upload completion (`Done: the Explorer index is up to date.`).*
+> *Scan summary and batch upload completion (`Done: the Explorer index is up to date.`).*
+<img width="1107" height="577" alt="command_exec3" src="https://github.com/user-attachments/assets/77aa37dc-e99c-4812-860f-3cefca839500" />
 
 ---
 
@@ -436,11 +444,14 @@ The frontend (`frontend/`, built with React 19, TypeScript, Vite, Tailwind CSS, 
 2. **Isometric Village View:** Zooming into any continent or folder reveals a grass-and-cobblestone isometric town where every sub-folder is a house (scaled into cottages, houses, or castles based on folder size), complete with trees, a town fountain, and your mascot guide walking along the paths.
 3. **Storage Assistant (Mario) & Manual Tools:** A frosted-glass chat panel lets you ask **Mario** about your files or document contents via n8n, while a **Settings** menu lets you download the indexing/summarizer scripts and guides from `guide/` or toggle **Demo mode** (a built-in fictional PC dataset that works offline without Supabase or n8n).
 
-> 🖼️ **Screenshot placeholder (`images/startup_loader.png`):** *Animated startup loader (`StartupLoader` / `OrbitLoader`) showing "Planet is loading..." with orbiting file and folder icons.*
+> *Animated startup loader (`StartupLoader` / `OrbitLoader`) showing "Planet is loading..." with orbiting file and folder icons.*
+<img width="1917" height="865" alt="startup_loader" src="https://github.com/user-attachments/assets/1320b1a5-079d-4c2d-90dd-2a775ebec875" />
 
-> 🖼️ **Screenshot placeholder (`images/neighbourhood.png`):** *Isometric village view (`IsometricMap`) with the `Desktopia` wooden breadcrumb signpost, sized folder houses, mascot guide, and excluded-files sticky note.*
+> *Isometric village view (`IsometricMap`) with the `Desktopia` wooden breadcrumb signpost, sized folder houses, mascot guide, and excluded-files sticky note.*
+<img width="1917" height="867" alt="neighbourhood" src="https://github.com/user-attachments/assets/6c52e104-ae59-4d30-8eea-ded9e643c5c9" />
 
-> 🖼️ **Screenshot placeholder (`images/chatbot_setting_frontend.png`):** *Desktopia globe with the bottom-left `Settings` menu open and the sharp-edged `Storage Assistant` (`Mario`) panel open on the right.*
+> *Desktopia globe with the bottom-left `Settings` menu open and the sharp-edged `Storage Assistant` (`Mario`) panel open on the right.*
+<img width="1917" height="865" alt="chatbot_setting_frontend" src="https://github.com/user-attachments/assets/689f401f-34ce-4830-a59a-0cd7e5c0008c" />
 
 ### Major Frontend Components & Elements
 - **Authentication & Loading (`AuthGate.tsx`, `LoginScreen.tsx`, `LoadGate.tsx`, `StartupLoader.tsx`, `OrbitLoader.tsx`):** Handles owner sign-in via Supabase Auth, loading skeletons, retry countdowns on rate limits, and the animated planet startup screen.
