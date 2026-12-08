@@ -22,6 +22,7 @@ dev/
 images/
 prerequisites-backup/
 Summarizer-Test/
+CONTRIBUTING.md
 
 # generated reports (may contain real file paths)
 reports/
