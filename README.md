@@ -2,8 +2,6 @@
 
 DiskScan turns your Windows drives into **Desktopia** — an interactive 3D planet and isometric village explorer — paired with **Mario**, a read-only AI **Storage Assistant** that answers questions about your files and document contents.
 
-> **Image note:** This repository does not track local screenshots in git. Each screenshot slot below shows the matching filename from your local `images/` folder — drag and drop those files into GitHub's README editor (or replace each placeholder with your hosted image URL) when publishing.
-
 ---
 
 ## 1. About the Project
